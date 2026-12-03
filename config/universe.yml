@@ -30,11 +30,13 @@ templates:
       name_mapping_<<key>>: <<name_mapping>>
       minimum_items: 2
     optional:
+      - custom_poster
       - name_mapping
       - trakt_list_<<key>>
       - imdb_list_<<key>>
       - mdblist_url
       - trakt_url
+    url_poster: <<custom_poster>>
     minimum_items: <<minimum_items>>
     name_mapping: <<name_mapping_<<key>>>>
     imdb_list: <<imdb_list_<<key>>>>
@@ -81,8 +83,8 @@ dynamic_collections:
       scream: Scream
       scarymovie: Scary Movie
       jpark: Jurassic Park
-      dhard: Stirb Langsam
-      bfuture: Zurück in die Zukunft
+      dhard: Die Hard
+      bfuture: Back to the Future
       rambo: Rambo
       mblack: Men in Black
       fdestination: Final Destination
@@ -171,6 +173,58 @@ dynamic_collections:
         rocky: https://mdblist.com/lists/k0meta/external/9248
         xmen: https://mdblist.com/lists/k0meta/external/9244
         jbond: https://mdblist.com/lists/hdlists/james-bond-movies
+      custom_poster:
+        avp: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/AVP.jpg"
+        dcu: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/DCEU.jpg"
+        fast: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/FastFurious.jpg"
+        marvel: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Marvel%20In%20Association.jpg"
+        mcu: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/MCU.jpg"
+        middle: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/MiddleEarth.jpg"
+        rocky: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/RockyCreed.jpg"
+        trek: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/StarTrek.jpg"
+        star: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/StarWars.jpg"
+        pokemon: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Pokemon.jpg"
+        wizard: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/WizardingWorld.jpg"
+        xmen: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/XMen.jpg"
+        mimpossible: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/MissionImpossible.jpg"
+        jbond: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/James%20Bond.jpg"
+        terminator: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Terminator.jpg"
+        spider: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/SpiderMan.jpg"
+        monster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Monsterverse.jpg"
+        resi: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/ResidentEvil.jpg"
+        sman: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Superman.jpg"
+        batm: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Batman.jpg"
+        pirate: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Pirates-of-the-Caribbean.jpg"
+        indi: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Indiana-Jones.jpg"
+        apes: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Planet-of-the-Apes.jpg"
+        hween: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Halloween.jpg"
+        saw: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Saw.jpg"
+        jckass: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Jackass.jpg"
+        chchong: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Cheech-Chong.jpg"
+        friday: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Freddy-Jason.jpg"
+        askew: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Jay-Silent-Bob.jpg"
+        prge: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/The-Purge.jpg"
+        cornet: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Cornetto-Trilogy.jpg"
+        tformers: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Transformers.jpg"
+        scream: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Scream.jpg"
+        scarymovie: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Scary%20Movie.jpg"
+        jpark: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Jurassic_Park.jpg"
+        dhard: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Stirb_Langsam.jpg"
+        bfuture: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Back_to_the_Future.jpg"
+        rambo: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Rambo.jpg"
+        mblack: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Men_in_black.jpg"
+        fdestination: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Final_Destination.jpg"
+        hgames: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/The_Hunger_Games.jpg"
+        jwick: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/John_Wick.jpg"
+        matrix: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/The_Matrix.jpg"
+        conjurig: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/The_Conjuring_Universe.jpg"
+        ghostbusters: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Ghostbusters.jpg"
+        bourne: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Jason_Bourne.jpg"
+        mmax: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Mad_Max.jpg"
+        chucky: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Chucky_Universe.jpg"
+        texaschainsaw: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/The_Texas_Chainsaw_Massacre.jpg"
+        apie: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/American_Pie.jpg"
+        wturn: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Wrong_Turn.jpg"
       # check3
       image:
         default: universe/<<key>>

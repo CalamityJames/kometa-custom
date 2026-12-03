@@ -1,0 +1,103 @@
+libraries:
+  Films:
+    collection_files:
+      - repo: config/actors
+      - repo: config/directors
+      - repo: config/movies-customresolution
+      - repo: config/movies-decades
+      - repo: config/movies-list
+      - repo: config/movies-studios
+      - repo: config/imdb
+        template_variables:
+          collection_order: custom
+      - repo: config/imdbtop250
+        template_variables:
+          collection_order: custom
+          radarr_add_missing: false
+          radarr_search: false
+      - repo: config/oscars
+        template_variables:
+          collection_mode: show_items
+          collection_order: alpha
+          name_format: Oscars <<key_name>> Winners
+          data:
+            starting: latest-3
+            ending: latest
+      - repo: config/persons
+      - repo: config/resolution
+        template_variables:
+          collection_order: alpha
+      - repo: config/tmdb
+      - repo: config/universe
+
+      - default: content_rating_uk
+
+      - default: seasonal
+        template_variables:
+          use_aapi: false
+          use_black_history: false
+          use_disabilities: false
+          use_independence: false
+          use_labor: false
+          use_latinx: false
+          use_lgbtq: false
+          use_memorial: false
+          use_thanksgiving: false
+          use_veteran: false
+          name_years: Happy New Year!
+          schedule_mother: range(03/01-03/31)
+          url_poster_christmas: https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Christmas-Movies.jpg
+          url_poster_halloween: https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Halloween-Movies.jpg
+          url_poster_easter: https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Easter-Movies.jpg
+          url_poster_valentine: https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Valentine-Movies.jpg
+
+    overlay_files:
+      - repo: config/overlays/jmxd/gradient
+
+      - repo: config/video_format
+        template_variables:
+          horizontal_offset: 50
+          horizontal_align: right
+          vertical_offset: 0
+          vertical_align: top
+          back_radius: 0
+          back_color: '#00000000'
+          back_height: 153
+          font_size: 70
+          font_color: '#FFFFFF'
+
+      - default: resolution
+        template_variables:
+          url: https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/config/overlays/jmxd/resolution/<<key>><<alt>>.png
+          use_resolution: true
+          use_edition: false
+          horizontal_offset: 50
+          horizontal_align: left
+          vertical_offset: 50
+          vertical_align: top
+          back_radius: 0
+          back_align: left
+          back_color: '#00000000'
+          back_height: 50
+
+      - repo: config/overlay_cam
+
+      - default: content_rating_uk
+      - default: ribbon
+      - default: streaming
+
+  TV programmes:
+    collection_files:
+      - default: imdb
+      - default: resolution
+      - default: streaming
+        template_variables:
+          originals_only: true
+      - default: tmdb
+      - repo: config/universe
+      - repo: config/show-list
+      - default: content_rating_uk
+
+    overlay_files:
+      - default: network
+      - default: content_rating_uk

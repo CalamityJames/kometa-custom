@@ -1,5 +1,5 @@
 external_templates:
-  git: PMM/templates
+  default: templates
   template_variables:
     collection_section: "120"
 

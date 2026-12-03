@@ -5,7 +5,7 @@ templates:
       filepath.regex: '(?i)\b<<simple_regex>>\b'
     overlay:
       name: <<overlay_name>>
-      file: /config/overlays/images/cam.png
+      repo: config/overlays/images/cam.png
       group: warning
       weight: <<weight>>
     allowed_library_types: movie

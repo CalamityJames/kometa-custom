@@ -56,6 +56,7 @@ collections:
 
   # Custom Collections
   All Time Favorite Sitcoms:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/All-Time-Favorite-Sitcoms.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/users/nichtlegacy/lists/all-time-favorites?sort=rank,asc
@@ -64,6 +65,7 @@ collections:
     sort_title: " !AA<<title>>"
 
   All Time Favorite Nickelodeon Shows:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/All-Time-Favorite-Nick.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/users/thelagacyminer/lists/all-time-favorite-nickelodeon-shows?sort=rank,asc
@@ -72,6 +74,7 @@ collections:
     sort_title: " !AA<<title>>"
 
   Based on Video Games Shows:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Based-on-Video-Games.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/users/k0meta/lists/shows-based-on-video-games?sort=rank,asc
@@ -80,6 +83,7 @@ collections:
     sort_title: " !AA<<title>>"
 
   Based on Comics Shows:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Based-on-Comics.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/users/k0meta/lists/shows-based-on-comics
@@ -88,6 +92,7 @@ collections:
     sort_title: " !AA<<title>>"
 
   Based on Books Shows:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Based-on-Books.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/users/k0meta/lists/shows-based-on-books?sort=rank,asc
@@ -96,6 +101,7 @@ collections:
     sort_title: " !AA<<title>>"
 
   Based on True Events Shows:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/True-Story.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/users/k0meta/lists/shows-based-on-true-stories?sort=rank,asc
@@ -104,6 +110,7 @@ collections:
     sort_title: " !AA<<title>>"    
 
   Nostalgia Shows:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Nostalgia-Movies.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/users/k0meta/lists/nostalgia-shows?sort=rank,asc

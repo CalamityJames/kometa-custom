@@ -30,6 +30,7 @@ collections:
         limit: 100
 
   95%+ Rated Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/95%25%2B%20Rated%20Movies.jpg"
     sort_title: "!C <<collection_name>>"
     sync_mode: sync
     summary: "A selection of movies with a critic rating of 9.5 or higher."
@@ -39,6 +40,7 @@ collections:
       sort: random 
 
   100% Rated Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/100%25%20Rated%20Movies.jpg"
     sort_title: "!C <<collection_name>>"
     sync_mode: sync
     summary: "A selection of movies with a critic rating of 10."
@@ -48,6 +50,7 @@ collections:
       sort: random   
 
   Animated Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Animation-Movies.jpg"
     template: { name: Special Genre }
     imdb_list:
       - https://www.imdb.com/list/ls027345371/
@@ -58,6 +61,7 @@ collections:
     collection_order: alpha
 
   Anime Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Anime-Movies.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/users/csbarker/lists/anime-movies?sort=rank,asc
@@ -67,18 +71,21 @@ collections:
     collection_order: alpha
 
   Apocalyptic & Post-Apocalyptic Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Apocalyptic_%20Post-Apocalyptic-Movies.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/users/maxtrontv/lists/apocalyptic-post-apocalyptic-movies?sort=released,asc
     collection_order: alpha
 
   Based on Books Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Based-on-Books.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/users/k0meta/lists/movies-based-on-books?sort=rank,asc
     collection_order: alpha
 
   Based on Comics Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Based-on-Comics.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/users/k0meta/lists/movies-based-on-comics?sort=rank,asc 
@@ -93,12 +100,14 @@ collections:
     collection_order: alpha
 
   Based on Video Games Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Based-on-Video-Games.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/users/k0meta/lists/movies-based-on-video-games?sort=rank,asc  
     collection_order: alpha 
 
   Biopic Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Biopic-Movies.jpg"
     template: { name: Special Genre }
     imdb_list:
       - https://www.imdb.com/list/ls069101453/
@@ -107,6 +116,7 @@ collections:
     collection_order: alpha
 
   Car Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Car-Movies.jpg"
     template: { name: Special Genre }
     imdb_list:
       - https://www.imdb.com/list/ls051642922/
@@ -118,6 +128,7 @@ collections:
     collection_order: alpha
 
   Coming-of-Age Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Coming-of-Age.jpg"
     template: { name: Special Genre }
     imdb_list:
       - https://www.imdb.com/list/ls024933763/
@@ -127,6 +138,7 @@ collections:
     collection_order: alpha
 
   Dark Comedy Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Dark-Comedy.jpg"
     template: { name: Special Genre }
     imdb_list:
       - https://www.imdb.com/list/ls066399600/
@@ -135,6 +147,7 @@ collections:
     collection_order: alpha
 
   Disaster Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Disaster-Movies.jpg"
     template: { name: Special Genre }
     mdblist_list:
       - https://mdblist.com/lists/showtime416/disaster-movies
@@ -145,12 +158,14 @@ collections:
     collection_order: alpha
 
   Documentary Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Documentary-Movies.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/users/rjchignell/lists/best-of-documentary?sort=rank,asc
     collection_order: alpha
 
   Entrepreneurship Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Entrepreneurship.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/users/benfranklin/lists/let-s-talk-business-movies-4-entrepreneurs?sort=rank,asc
@@ -161,6 +176,7 @@ collections:
     collection_order: alpha 
 
   Family Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Family-Movies.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/users/mah_entaddikt/lists/best-family-films 
@@ -170,6 +186,7 @@ collections:
     collection_order: alpha
 
   Fantasy Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Fantasy-Movies.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/users/hdlists/lists/best-fantasy-movies-of-all-time?sort=rank,asc
@@ -178,6 +195,7 @@ collections:
     collection_order: alpha
 
   Fight Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Fight-Movies.png"
     template: { name: Special Genre }
     imdb_list:
       - https://www.imdb.com/list/ls055460275/
@@ -188,6 +206,7 @@ collections:
     collection_order: alpha 
 
   Found Footage Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Found-Footage.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/users/piinkie/lists/the-found-footage-list?sort=rank,asc
@@ -198,6 +217,7 @@ collections:
     collection_order: alpha
 
   Gangster Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Gangster-Movies.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/users/k0meta/lists/gangster-mafia-movies?sort=rank,asc
@@ -207,12 +227,14 @@ collections:
     collection_order: alpha
 
   Hacker Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Hacker-Movies.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/users/rzepkowski/lists/hacker-movies?sort=rank,asc
     collection_order: alpha
 
   Heist Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Heist-Movies.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/users/hdlists/lists/best-heist-movies-of-all-time?sort=released,asc
@@ -225,6 +247,7 @@ collections:
     collection_order: alpha
 
   Historical Epic Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Historical-Epics.jpg"
     template: { name: Special Genre }
     imdb_list:
       - https://www.imdb.com/list/ls095246868/
@@ -234,6 +257,7 @@ collections:
     collection_order: alpha
 
   Horror Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Horror-Movies.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/users/movistapp/lists/horror?sort=rank,asc
@@ -244,6 +268,7 @@ collections:
     collection_order: alpha
 
   Mafia Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Mafia-Movies.jpg"
     template: { name: Special Genre }
     trakt_list:    
       - https://trakt.tv/users/media-rumor/lists/mafia-movies?sort=popularity,asc
@@ -253,6 +278,7 @@ collections:
     collection_order: alpha
 
   Mindfuck Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Mindfuck-Movies.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/users/hdlists/lists/mindfuck-movies
@@ -271,6 +297,7 @@ collections:
     collection_order: alpha
 
   Movies You Must See Before You Die:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Must-See-Movies.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/users/maxtrontv/lists/movies-you-must-see-before-you-die?page=4&sort=rank,asc
@@ -280,6 +307,7 @@ collections:
     collection_order: alpha
 
   Music Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Music-Movies.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/users/maxtrontv/lists/music-movies?sort=rank,asc
@@ -290,6 +318,7 @@ collections:
     collection_order: alpha 
 
   Mystery Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Mystery-Movies.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/users/hdlists/lists/latest-hd-mystery-movies-top-rated-from-1980-to-today?sort=rank,asc
@@ -298,18 +327,21 @@ collections:
     collection_order: alpha
 
   Nostalgia Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Nostalgia-Movies.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/users/k0meta/lists/80s-90s-nostalgia-movies?sort=rank,asc
     collection_order: alpha
 
   One Actor Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/One-Actor-Movies.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/users/rzepkowski/lists/one-actor-movies?sort=released,asc
     collection_order: alpha
 
   One Man Army Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/One-Man-Army.jpg"
     template: { name: Special Genre }
     imdb_list:
       - https://www.imdb.com/list/ls076649490/
@@ -319,6 +351,7 @@ collections:
     collection_order: alpha
 
   Parody Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Parody-Movies.jpg"
     template: { name: Special Genre }
     imdb_list:
       - https://www.imdb.com/list/ls021746010/
@@ -333,6 +366,7 @@ collections:
     collection_order: alpha
 
   Pet Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Pet-Movies.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/lists/1727526
@@ -347,6 +381,7 @@ collections:
     collection_order: alpha
 
   Romantic Comedy Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Romantic-Comedy.jpg"
     template: { name: Special Genre }
     imdb_list:
       - https://www.imdb.com/list/ls058479560/
@@ -356,6 +391,7 @@ collections:
     collection_order: alpha
 
   Serial Killers Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Serial-Killer-Movies.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/users/ximphrambugle/lists/serial-killer-movies?sort=rank,asc
@@ -367,6 +403,7 @@ collections:
     collection_order: alpha
 
   Slasher Horrors Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Slasher-Horror-Movies.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/users/rizreflects/lists/slasher-movies?sort=rank,asc
@@ -377,6 +414,7 @@ collections:
     collection_order: alpha
 
   Slasher Movies 1990s-2000s:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Slasher-Movies-1990s-2000s.jpg"
     template: { name: Special Genre }
     imdb_list:
       - https://www.imdb.com/list/ls063156587/
@@ -384,12 +422,14 @@ collections:
     collection_order: alpha 
 
   Sport Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Sports-Movies.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/users/hdlists/lists/150-best-sports-movies-of-all-time?sort=rank,asc
     collection_order: alpha
 
   Spy Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Spy-Movies.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/users/donxy/lists/spy-films-1465050?sort=popularity,asc
@@ -400,6 +440,7 @@ collections:
     collection_order: alpha
 
   Stoner Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Stoner.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/users/vikypl/lists/stoner-s-classics?sort=collected,desc
@@ -415,12 +456,14 @@ collections:
     summary: "Best Stoner Movies of all time"   
 
   Time Loop Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Time-Loop-Movies.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/users/rzepkowski/lists/time-loop-groundhog-day?sort=popularity,asc
     collection_order: alpha
 
   Time Travel Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Time-Travel.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/lists/3940186
@@ -436,18 +479,21 @@ collections:
     collection_order: alpha
 
   Top 50 Grossing Films of All-Time:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Top-Grossing-All-Time.jpg"
     template: { name: Special Genre }
     tmdb_list: 
       - https://www.themoviedb.org/list/10
     collection_order: custom
 
   Top Grossing Films Annually:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Top-Grossing-Annually.jpg"
     template: { name: Special Genre }
     imdb_list:
       - https://www.imdb.com/list/ls568936874/    
     collection_order: release.desc
 
   War Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/War-Movies.jpg"
     template: { name: Special Genre }
     imdb_list:
       - https://www.imdb.com/list/ls024001687/
@@ -458,6 +504,7 @@ collections:
     collection_order: alpha
 
   Western Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Western-Movies.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/users/maxtrontv/lists/western-movies?sort=rank,asc
@@ -469,6 +516,7 @@ collections:
     collection_order: alpha
 
   Zombie Movies:
+    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Zombie-Movies.jpg"
     template: { name: Special Genre }
     trakt_list:
       - https://trakt.tv/users/zompari/lists/the-best-zombie-movies?sort=released,desc
