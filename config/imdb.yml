@@ -8,21 +8,20 @@
 external_templates:
   default: templates
   template_variables:
-    collection_section: "020"
+    collection_section: '020'
     image: chart/<<mapping_name_encoded>>
-
 templates:
   imdb_chart:
     imdb_chart: <<chart>>_<<library_type>>s
-
 collections:
   IMDb Popular:
     variables:
       key: popular
     template:
-      - name: imdb_chart
-        chart: popular
-      - name: shared
-        translation_key: imdb_popular
-      - name: arr
-      - name: custom
+    - name: imdb_chart
+      chart: popular
+    - name: shared
+      translation_key: imdb_popular
+    - name: arr
+    - name: custom
+    collection_order: custom
