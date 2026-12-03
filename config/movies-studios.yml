@@ -5,123 +5,125 @@ templates:
   Original:
     sort_title: "!AAA <<collection_name>>"
     collection_order: release
-    collection_mode: hide   
+    collection_mode: hide
+    ignore_blank_results: true
   Studios:
     sort_title: "!AAB <<collection_name>>"
     collection_order: release
     collection_mode: hide
 
+    ignore_blank_results: true
 collections:
   # Originals
   Netflix Originals:
-    template: { name: Original }
-    trakt_list:
-      - https://trakt.tv/users/k0meta/lists/netflix-originals?sort=rank,asc
-    summary: "Feature films by Netflix"   
-    collection_order: alpha 
+    url_poster: https://raw.githubusercontent.com/Kometa-Team/Default-Images/master/streaming/color/Netflix_originals.jpg
+    template: {name: Original}
+    summary: "Feature films by Netflix"
+    collection_order: alpha
+    mdblist_list: https://mdblist.com/lists/k0meta/netflix-originals
   Disney+ Originals:
-    template: { name: Original }
-    trakt_list:
-      - https://trakt.tv/users/k0meta/lists/disney-originals?sort=rank,asc
-    summary: "Feature films by Disney+"   
-    collection_order: alpha   
+    url_poster: https://raw.githubusercontent.com/Kometa-Team/Default-Images/master/streaming/color/Disney%2B_originals.jpg
+    template: {name: Original}
+    summary: "Feature films by Disney+"
+    collection_order: alpha
+    mdblist_list: https://mdblist.com/lists/k0meta/disney-originals
   AppleTV+ Originals:
-    template: { name: Original }
-    trakt_list:
-      - https://trakt.tv/users/k0meta/lists/appletv-originals?sort=rank,asc
-    summary: "Feature films by AppleTV+"   
-    collection_order: alpha        
+    url_poster: https://raw.githubusercontent.com/Kometa-Team/Default-Images/master/streaming/color/Apple%20TV%2B_originals.jpg
+    template: {name: Original}
+    summary: "Feature films by AppleTV+"
+    collection_order: alpha
+    mdblist_list: https://mdblist.com/lists/k0meta/appletv-originals
   Amazon Originals:
-    template: { name: Original }
-    trakt_list:
-      - https://trakt.tv/users/k0meta/lists/amazon-originals?sort=rank,asc
-    summary: "Feature films by Amazon"   
-    collection_order: alpha         
-
-  #Studios
-  Pixar Movies:
-    template: { name: Studios }
-    trakt_list:
-      - https://trakt.tv/users/draackje/lists/pixar-feature-films?sort=released,desc
-    summary: "Feature films by Pixar AnimationStudios"   
-    collection_order: alpha    
-
-  Walt Disney Pictures Movies:
-    template: { name: Studios }
-    trakt_list:
-      - https://trakt.tv/users/addvariety/lists/the-complete-walt-disney-animation-studios-collection?sort=released,asc
-    summary: "Feature films by Walt Disney PicturesStudios"   
+    url_poster: https://raw.githubusercontent.com/Kometa-Team/Default-Images/master/streaming/color/Prime%20Video_originals.jpg
+    template: {name: Original}
+    summary: "Feature films by Amazon"
     collection_order: alpha
 
-  Disney Live-Action Remakes:  
-    template: { name: Studios }
-    trakt_list:
-      - https://trakt.tv/users/aaron713/lists/disney-live-action-adaptations-and-remakes-of-disney-animated-films?sort=rank,asc
-    summary: "Disney Live-Action Remakes"   
-    collection_order: alpha  
+  #Studios
+    mdblist_list: https://mdblist.com/lists/k0meta/amazon-originals
+  Pixar Movies:
+    url_poster: https://raw.githubusercontent.com/Kometa-Team/Default-Images/master/studio/Pixar.jpg
+    template: {name: Studios}
+    summary: "Feature films by Pixar AnimationStudios"
+    collection_order: alpha
 
+    tmdb_company: 3
+  Walt Disney Pictures Movies:
+    url_poster: https://raw.githubusercontent.com/Kometa-Team/Default-Images/master/studio/Walt%20Disney%20Animation%20Studios.jpg
+    template: {name: Studios}
+    summary: "Feature films by Walt Disney PicturesStudios"
+    collection_order: alpha
+
+    tmdb_company: 6125
+  Disney Live-Action Remakes:
+    url_poster: https://raw.githubusercontent.com/Kometa-Team/Default-Images/master/studio/Walt%20Disney%20Pictures.jpg
+    template: {name: Studios}
+    summary: "Disney Live-Action Remakes"
+    collection_order: alpha
+
+    tmdb_movie: [11674, 12155, 102651, 150689, 278927, 321612, 329996, 420817, 420818, 512895, 420809, 337401, 532639, 420808, 447277, 447273,
+          552524]
   Dreamworks Movies:
-    template: { name: Studios }
-    trakt_list:
-      - https://trakt.tv/users/draackje/lists/dreamworks-feature-films?sort=released,desc
-    summary: "Feature films by Dreamworks Animation."   
-    collection_order: alpha    
+    template: {name: Studios}
+    summary: "Feature films by Dreamworks Animation."
+    collection_order: alpha
 
+    tmdb_company: 521
   A24 Movies:
-    template: { name: Studios }
-    trakt_list:
-      - https://trakt.tv/users/fidel-cb/lists/a24-movies-and-tv-shows?sort=released,asc
-    summary: "Movies, TV Shows and Documentaries that A24 has produced/distributed."   
-    collection_order: alpha  
+    url_poster: https://raw.githubusercontent.com/Kometa-Team/Default-Images/master/studio/A24.jpg
+    template: {name: Studios}
+    summary: "Feature films produced by A24."
+    collection_order: alpha
 
+    tmdb_company: 41077
   Sony Pictures Animation:
-    template: { name: Studios }
-    trakt_list:
-      - https://trakt.tv/users/donxy/lists/sony-pictures-animation?sort=released,desc
-      - https://trakt.tv/users/oneluckydad/lists/sony-pictures-animation?sort=released,asc     
-    summary: "Movies, TV Shows and Documentaries that Sony Pictures Animation has produced."   
-    collection_order: alpha   
+    url_poster: https://raw.githubusercontent.com/Kometa-Team/Default-Images/master/studio/Sony%20Pictures%20Animation.jpg
+    template: {name: Studios}
+    summary: "Feature films produced by Sony Pictures Animation."
+    collection_order: alpha
 
+    tmdb_company: 2251
   Paramount PicturesStudios:
-    template: { name: Studios }
-    trakt_list:
-      - https://trakt.tv/users/boleg/lists/paramount-movies-2015-2023?sort=rank,asc
+    url_poster: https://raw.githubusercontent.com/Kometa-Team/Default-Images/master/studio/Paramount%20Pictures.jpg
+    template: {name: Studios}
     imdb_list:
-      - https://www.imdb.com/list/ls029950709/     
-    summary: "Feature films by Paramount PicturesStudios"   
+      - https://www.imdb.com/list/ls029950709/
+    summary: "Feature films by Paramount PicturesStudios"
     collection_order: alpha
 
   Universal Pictures:
-    template: { name: Studios }
-    trakt_list:
-      - https://trakt.tv/users/max-blade/lists/film-animation-classique-universal-pictures
-    summary: "Feature films by Universal Pictures"   
+    url_poster: https://raw.githubusercontent.com/Kometa-Team/Default-Images/master/studio/Universal%20Pictures.jpg
+    template: {name: Studios}
+    summary: "Feature films by Universal Pictures"
     collection_order: alpha
 
+    tmdb_company: 33
   Warner Bros. Pictures:
-    template: { name: Studios }
+    url_poster: https://raw.githubusercontent.com/Kometa-Team/Default-Images/master/studio/Warner%20Bros.%20Pictures.jpg
+    template: {name: Studios}
     imdb_list:
       - https://www.imdb.com/list/ls099404144/
-    summary: "Feature films by Warner Bros. Pictures"   
-    collection_order: alpha  
+    summary: "Feature films by Warner Bros. Pictures"
+    collection_order: alpha
 
   Studio Ghibli:
-    template: { name: Studios }
-    trakt_list:
-      - https://trakt.tv/users/draackje/lists/studio-ghibli-feature-films?sort=released,desc
-    summary: "Feature films by Studio Ghibli"   
-    collection_order: alpha    
+    url_poster: https://raw.githubusercontent.com/Kometa-Team/Default-Images/master/studio/Studio%20Ghibli.jpg
+    template: {name: Studios}
+    summary: "Feature films by Studio Ghibli"
+    collection_order: alpha
 
+    tmdb_company: 10342
   Blumhouse Productions:
-    template: { name: Studios }
+    url_poster: https://raw.githubusercontent.com/Kometa-Team/Default-Images/master/studio/Blumhouse%20Productions.jpg
+    template: {name: Studios}
     imdb_list:
       - https://www.imdb.com/list/ls521124741/
-    summary: "Feature films by Blumhouse Productions"   
-    collection_order: alpha                      
+    summary: "Feature films by Blumhouse Productions"
+    collection_order: alpha
 
   Legendary Pictures:
-    template: { name: Studios }
-    trakt_list:
-      - https://trakt.tv/users/rhwonderful/lists/legendary-pictures?sort=rank,asc
-    summary: "Feature films by Legendary Pictures"   
-    collection_order: alpha    
+    url_poster: https://raw.githubusercontent.com/Kometa-Team/Default-Images/master/studio/Legendary%20Pictures.jpg
+    template: {name: Studios}
+    summary: "Feature films by Legendary Pictures"
+    collection_order: alpha
+    tmdb_company: 923

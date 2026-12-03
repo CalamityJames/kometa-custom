@@ -49,6 +49,12 @@ collections:
   Denis Villeneuve:
     template: {name: Director, person: 137427, poster: 326125}      
   Makoto Shinkai:
-    template: {name: Director, person: 74091, poster: 364190}         
+    tmdb_director: 74091
+    url_poster: https://theposterdb.com/api/assets/364190
+    sort_title: "!200_Makoto Shinkai"
+    collection_order: alpha
+    collection_mode: hide_items
+    sync_mode: sync
+    summary: "Makoto Shinkai's Films"
   Stephen King:
     template: {name: Writer, person: 3027, poster: 47476}

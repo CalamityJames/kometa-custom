@@ -9,7 +9,7 @@ external_templates:
   default: templates
   template_variables:
     collection_section: "020"
-    image: chart/<<mapping_name_encoded>>
+    image: chart/color/<<mapping_name_encoded>>
 
 templates:
   tmdb:
@@ -27,7 +27,6 @@ collections:
       - name: tmdb
       - name: shared
         translation_key: tmdb_popular
-      - name: arr
       - name: custom
 
   TMDb Top Rated:
@@ -38,5 +37,4 @@ collections:
         chart: top_rated
       - name: shared
         translation_key: tmdb_top
-      - name: arr
       - name: custom

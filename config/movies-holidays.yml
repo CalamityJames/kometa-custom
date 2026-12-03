@@ -13,7 +13,7 @@ templates:
 
 collections:
   Halloween Movies:
-    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Halloween-Movies.jpg"
+    url_poster: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Collections/Halloween-Movies.jpg"
     sort_title: "!AB"
     template: { name: Holiday, holiday: Halloween }
     imdb_list:
@@ -23,7 +23,7 @@ collections:
       - https://www.imdb.com/list/ls066094292/
 
   Christmas Movies:
-    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Christmas-Movies.jpg"
+    url_poster: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Collections/Christmas-Movies.jpg"
     sort_title: "!AB"
     template: { name: Holiday, holiday: Christmas }
     imdb_list:
@@ -31,13 +31,12 @@ collections:
       - https://www.imdb.com/list/ls097394442/
       - https://www.imdb.com/list/ls068976997/
       - https://www.imdb.com/list/ls027567380/
-      - https://www.imdb.com/list/ls000096828/
       - https://www.imdb.com/list/ls063874720/
       - https://www.imdb.com/list/ls566244283/
       - https://www.imdb.com/list/ls025976544/
 
   Valentine Movies:
-    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Valentine-Movies.jpg"
+    url_poster: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Collections/Valentine-Movies.jpg"
     sort_title: "!AB"
     template: { name: Holiday, holiday: Valentine }
     imdb_list:
@@ -46,7 +45,7 @@ collections:
       - https://www.imdb.com/list/ls064427905/
 
   Independence Movies:
-    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Independence-Movies.jpg"
+    url_poster: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Collections/Independence-Movies.jpg"
     sort_title: "!AB"
     template: { name: Holiday, holiday: Independence }
     imdb_list:
@@ -54,9 +53,9 @@ collections:
       - https://www.imdb.com/list/ls080925875/
 
   Easter Movies:
-    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Easter-Movies.jpg"
+    url_poster: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Collections/Easter-Movies.jpg"
     sort_title: "!AB"
     template: { name: Holiday, holiday: Easter }
     imdb_list:
       - https://www.imdb.com/list/ls062665509/
-      - https://www.imdb.com/list/ls051733651/ 
+      - https://www.imdb.com/list/ls051733651/

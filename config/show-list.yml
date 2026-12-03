@@ -4,207 +4,361 @@ templates:
     collection_order: release
     collection_mode: hide
 
+    ignore_blank_results: true
   Holiday Episodes:
     builder_level: episode
     sort_title: "!E <<collection_name>>"
     collection_mode: hide
 
   # Top Episodes by IMDB Rating
+    ignore_blank_results: true
   Top Episodes IMDB:
     builder_level: episode
     smart_filter:
       all:
-        title: <<title>>
+        title.is: <<title>>
       sort_by:
         - audience_rating.desc
         - critic_rating.desc
       limit: <<limit>>
-    summary: The top <<limit>> episodes of <<title>>, sorted by IMDb rating. 
+    summary: The top <<limit>> episodes of <<title>>, sorted by IMDb rating.
     sort_title: " !AC<<title>>"
-    collection_mode: hide 
+    collection_mode: hide
 
   # Custom iCarly Collection due to a bug with the 2021 iCarly Show
+    ignore_blank_results: true
   Custom iCarly:
     builder_level: episode
     smart_filter:
       all:
-        title: <<title>>
         year.lt: 2015
+        title.is: <<title>>
       sort_by:
         - audience_rating.desc
         - critic_rating.desc
       limit: <<limit>>
-    summary: The top <<limit>> episodes of <<title>>, sorted by IMDb rating. 
+    summary: The top <<limit>> episodes of <<title>>, sorted by IMDb rating.
     sort_title: " !AC<<title>>"
-    collection_mode: hide     
+    collection_mode: hide
 
   # Chronological TV Episode Collections
+    ignore_blank_results: true
   Chronological-Episode-Level Genre:
     builder_level: episode
     sort_title: "!AD <<collection_name>>"
     collection_mode: hide
 
+    ignore_blank_results: true
 collections:
   # Chronological TV Episode Collections
   Star Wars The Clone Wars Chronological Order:
-    template: { name: Chronological-Episode-Level Genre }
-    trakt_list:
-      - https://trakt.tv/users/fs-corrupt/lists/star-wars-the-clone-wars-chronological-episode-order?sort=rank,asc
+    template: {name: Chronological-Episode-Level Genre}
     summary: "Star Wars: The Clone Wars Chronological Episode Order"
-    collection_order: custom  
-    sort_title: " !AD<<title>>"
+    collection_order: custom
+    sort_title: "!AD <<collection_name>>"
 
   # Custom Collections
+    text: |
+      # Lucasfilm order: https://www.starwars.com/news/star-wars-the-clone-wars-chronological-episodeorder
+      tvdb_episode:83268/2/16
+      tvdb_episode:83268/1/16
+      tvdb_episode:83268/3/1
+      tvdb_episode:83268/3/3
+      tvdb_episode:83268/1/1
+      tvdb_episode:83268/1/2
+      tvdb_episode:83268/1/3
+      tvdb_episode:83268/1/4
+      tvdb_episode:83268/1/5
+      tvdb_episode:83268/1/6
+      tvdb_episode:83268/1/7
+      tvdb_episode:83268/1/8
+      tvdb_episode:83268/1/9
+      tvdb_episode:83268/1/10
+      tvdb_episode:83268/1/11
+      tvdb_episode:83268/1/12
+      tvdb_episode:83268/1/13
+      tvdb_episode:83268/1/14
+      tvdb_episode:83268/1/15
+      tvdb_episode:83268/1/17
+      tvdb_episode:83268/1/18
+      tvdb_episode:83268/1/19
+      tvdb_episode:83268/1/20
+      tvdb_episode:83268/1/21
+      tvdb_episode:83268/2/1
+      tvdb_episode:83268/2/2
+      tvdb_episode:83268/2/3
+      tvdb_episode:83268/2/17
+      tvdb_episode:83268/2/18
+      tvdb_episode:83268/2/19
+      tvdb_episode:83268/2/4
+      tvdb_episode:83268/2/5
+      tvdb_episode:83268/2/6
+      tvdb_episode:83268/2/7
+      tvdb_episode:83268/2/8
+      tvdb_episode:83268/2/9
+      tvdb_episode:83268/2/10
+      tvdb_episode:83268/2/11
+      tvdb_episode:83268/2/12
+      tvdb_episode:83268/2/13
+      tvdb_episode:83268/2/14
+      tvdb_episode:83268/2/20
+      tvdb_episode:83268/2/21
+      tvdb_episode:83268/2/22
+      tvdb_episode:83268/3/5
+      tvdb_episode:83268/3/6
+      tvdb_episode:83268/3/7
+      tvdb_episode:83268/3/2
+      tvdb_episode:83268/3/4
+      tvdb_episode:83268/3/8
+      tvdb_episode:83268/1/22
+      tvdb_episode:83268/3/9
+      tvdb_episode:83268/3/10
+      tvdb_episode:83268/3/11
+      tvdb_episode:83268/2/15
+      tvdb_episode:83268/3/12
+      tvdb_episode:83268/3/13
+      tvdb_episode:83268/3/14
+      tvdb_episode:83268/3/15
+      tvdb_episode:83268/3/16
+      tvdb_episode:83268/3/17
+      tvdb_episode:83268/3/18
+      tvdb_episode:83268/3/19
+      tvdb_episode:83268/3/20
+      tvdb_episode:83268/3/21
+      tvdb_episode:83268/3/22
+      tvdb_episode:83268/4/1
+      tvdb_episode:83268/4/2
+      tvdb_episode:83268/4/3
+      tvdb_episode:83268/4/4
+      tvdb_episode:83268/4/5
+      tvdb_episode:83268/4/6
+      tvdb_episode:83268/4/7
+      tvdb_episode:83268/4/8
+      tvdb_episode:83268/4/9
+      tvdb_episode:83268/4/10
+      tvdb_episode:83268/4/11
+      tvdb_episode:83268/4/12
+      tvdb_episode:83268/4/13
+      tvdb_episode:83268/4/14
+      tvdb_episode:83268/4/15
+      tvdb_episode:83268/4/16
+      tvdb_episode:83268/4/17
+      tvdb_episode:83268/4/18
+      tvdb_episode:83268/4/19
+      tvdb_episode:83268/4/20
+      tvdb_episode:83268/4/21
+      tvdb_episode:83268/4/22
+      tvdb_episode:83268/5/2
+      tvdb_episode:83268/5/3
+      tvdb_episode:83268/5/4
+      tvdb_episode:83268/5/5
+      tvdb_episode:83268/5/6
+      tvdb_episode:83268/5/7
+      tvdb_episode:83268/5/8
+      tvdb_episode:83268/5/9
+      tvdb_episode:83268/5/10
+      tvdb_episode:83268/5/11
+      tvdb_episode:83268/5/12
+      tvdb_episode:83268/5/13
+      tvdb_episode:83268/5/1
+      tvdb_episode:83268/5/14
+      tvdb_episode:83268/5/15
+      tvdb_episode:83268/5/16
+      tvdb_episode:83268/5/17
+      tvdb_episode:83268/5/18
+      tvdb_episode:83268/5/19
+      tvdb_episode:83268/5/20
+      tvdb_episode:83268/6/1
+      tvdb_episode:83268/6/2
+      tvdb_episode:83268/6/3
+      tvdb_episode:83268/6/4
+      tvdb_episode:83268/6/5
+      tvdb_episode:83268/6/6
+      tvdb_episode:83268/6/7
+      tvdb_episode:83268/6/8
+      tvdb_episode:83268/6/9
+      tvdb_episode:83268/6/10
+      tvdb_episode:83268/6/11
+      tvdb_episode:83268/6/12
+      tvdb_episode:83268/6/13
+      tvdb_episode:83268/7/5
+      tvdb_episode:83268/7/6
+      tvdb_episode:83268/7/7
+      tvdb_episode:83268/7/8
+      tvdb_episode:83268/7/1
+      tvdb_episode:83268/7/2
+      tvdb_episode:83268/7/3
+      tvdb_episode:83268/7/4
+      tvdb_episode:83268/7/9
+      tvdb_episode:83268/7/10
+      tvdb_episode:83268/7/11
+      tvdb_episode:83268/7/12
   All Time Favorite Sitcoms:
-    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/All-Time-Favorite-Sitcoms.jpg"
-    template: { name: Special Genre }
-    trakt_list:
-      - https://trakt.tv/users/nichtlegacy/lists/all-time-favorites?sort=rank,asc
-    summary: "Personal favorites from all time"
-    collection_order: alpha    
-    sort_title: " !AA<<title>>"
+    url_poster: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Collections/All-Time-Favorite-Sitcoms.jpg"
+    template: {name: Special Genre}
+    summary: "Popular sitcoms with at least 25 TMDb votes."
+    collection_order: alpha
+    sort_title: "!AA <<collection_name>>"
 
+    tmdb_discover:
+      limit: 500
+      with_keywords: "193171"
+      vote_count.gte: 25
   All Time Favorite Nickelodeon Shows:
-    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/All-Time-Favorite-Nick.jpg"
-    template: { name: Special Genre }
-    trakt_list:
-      - https://trakt.tv/users/thelagacyminer/lists/all-time-favorite-nickelodeon-shows?sort=rank,asc
-    summary: "Personal favorites from all time"
-    collection_order: alpha    
-    sort_title: " !AA<<title>>"
+    url_poster: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Collections/All-Time-Favorite-Nick.jpg"
+    template: {name: Special Genre}
+    summary: "Shows originally broadcast on Nickelodeon."
+    collection_order: alpha
+    sort_title: "!AA <<collection_name>>"
 
+    tmdb_network: 13
   Based on Video Games Shows:
-    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Based-on-Video-Games.jpg"
-    template: { name: Special Genre }
-    trakt_list:
-      - https://trakt.tv/users/k0meta/lists/shows-based-on-video-games?sort=rank,asc
+    url_poster: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Collections/Based-on-Video-Games.jpg"
+    template: {name: Special Genre}
     summary: "Shows Based on Video Games"
     collection_order: alpha
-    sort_title: " !AA<<title>>"
+    sort_title: "!AA <<collection_name>>"
 
+    tmdb_discover:
+      limit: 500
+      with_keywords: "41645"
   Based on Comics Shows:
-    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Based-on-Comics.jpg"
-    template: { name: Special Genre }
-    trakt_list:
-      - https://trakt.tv/users/k0meta/lists/shows-based-on-comics
+    url_poster: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Collections/Based-on-Comics.jpg"
+    template: {name: Special Genre}
     summary: "Shows Based on Comics"
     collection_order: alpha
-    sort_title: " !AA<<title>>"
+    sort_title: "!AA <<collection_name>>"
 
+    tmdb_discover:
+      limit: 500
+      with_keywords: "9717|333822"
   Based on Books Shows:
-    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Based-on-Books.jpg"
-    template: { name: Special Genre }
-    trakt_list:
-      - https://trakt.tv/users/k0meta/lists/shows-based-on-books?sort=rank,asc
+    url_poster: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Collections/Based-on-Books.jpg"
+    template: {name: Special Genre}
     summary: "Shows Based on Books"
     collection_order: alpha
-    sort_title: " !AA<<title>>"
+    sort_title: "!AA <<collection_name>>"
 
+    tmdb_discover:
+      limit: 500
+      with_keywords: "818"
   Based on True Events Shows:
-    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/True-Story.jpg"
-    template: { name: Special Genre }
-    trakt_list:
-      - https://trakt.tv/users/k0meta/lists/shows-based-on-true-stories?sort=rank,asc
+    url_poster: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Collections/True-Story.jpg"
+    template: {name: Special Genre}
     summary: "Shows Based on True Events"
     collection_order: alpha
-    sort_title: " !AA<<title>>"    
+    sort_title: "!AA <<collection_name>>"
 
+    tmdb_discover:
+      limit: 500
+      with_keywords: "9672"
   Nostalgia Shows:
-    url_poster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Nostalgia-Movies.jpg"
-    template: { name: Special Genre }
-    trakt_list:
-      - https://trakt.tv/users/k0meta/lists/nostalgia-shows?sort=rank,asc
+    url_poster: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Collections/Nostalgia-Movies.jpg"
+    template: {name: Special Genre}
     summary: "Nostalgia Shows"
     collection_order: alpha
-    sort_title: " !AA<<title>>"   
+    sort_title: "!AA <<collection_name>>"
 
   # Holiday TV Episodes
+    imdb_search:
+      type: tv_series
+      release.after: "1980-01-01"
+      release.before: "1999-12-31"
+      votes.gte: 1000
+      sort_by: votes.desc
+      limit: 250
   Halloween TV Episodes:
-    template: { name: Holiday Episodes}
-    trakt_list:
-      - https://trakt.tv/users/efreakiel/lists/halloween-tv-episodes?sort=title,asc
-      - https://trakt.tv/users/finniefoo/lists/halloween-episodes?sort=rank,asc
+    template: {name: Holiday Episodes}
     summary: "Halloween television episodes"
-    collection_order: random    
-    sort_title: " !AB<<title>>"  
+    collection_order: random
+    sort_title: "!AB <<collection_name>>"
 
+    plex_search:
+      type: episode
+      any:
+        episode_title: Halloween
   Christmas TV Episodes:
-    template: { name: Holiday Episodes }
-    trakt_list:
-      - https://trakt.tv/users/philrivers/lists/christmas-episodes
-      - https://trakt.tv/users/somedude69/lists/wikipedia-christmas-episodes-sitcoms
+    template: {name: Holiday Episodes}
     summary: "Christmas television episodes"
     collection_order: random
-    sort_title: " !AB<<title>>"     
+    sort_title: "!AB <<collection_name>>"
 
   # Custom Top XX Collections
 
   # German Spongebob
+    plex_search:
+      type: episode
+      any:
+        episode_title: Christmas
   Spongebob Schwammkopf Top 100:
     collection_order: custom
     builder_level: episode
     plex_search:
-      type: episodes
+      type: episode
       sort_by: audience_rating.desc
       limit: 100
       all:
-        title.is: "Spongebob Schwammkopf"      
-    sort_title: " !AC<<title>>"    
+        title.is: ["Spongebob Schwammkopf", "SpongeBob SquarePants"]
+    sort_title: "!AC Spongebob Schwammkopf Top 100"
 
   # The Middle (Custom due to a bug with "Malcolm in the Middle")
+    ignore_blank_results: true
   The Middle Top 50:
     collection_order: custom
     builder_level: episode
     plex_search:
-      type: episodes
+      type: episode
       sort_by: audience_rating.desc
       limit: 50
       all:
         title.is: "The Middle"
-    sort_title: " !AC<<title>>"
+    sort_title: "!AC The Middle Top 50"
 
   # Malcolm in the Middle (Custom due to a bug with "The Middle")
+    ignore_blank_results: true
   Malcolm mittendrin Top 50:
     collection_order: custom
     builder_level: episode
     plex_search:
-      type: episodes
+      type: episode
       sort_by: audience_rating.desc
       limit: 50
       all:
-        title.is: "Malcolm mittendrin"
-    sort_title: " !AC<<title>>"
+        title.is: ["Malcolm mittendrin", "Malcolm in the Middle"]
+    sort_title: "!AC Malcolm mittendrin Top 50"
 
   # House (Custom due to the german title "Dr. House")
+    ignore_blank_results: true
   Dr. House Top 50:
     collection_order: custom
     builder_level: episode
     plex_search:
-      type: episodes
+      type: episode
       sort_by: audience_rating.desc
       limit: 50
       all:
-        title.is: "Dr. House"
-    sort_title: " !AC<<title>>"    
+        title.is: ["Dr. House", "House"]
+    sort_title: "!AC Dr. House Top 50"
 
   # Top XX Collections via template
+    ignore_blank_results: true
   Simpsons Top 100:
     template: {name: Top Episodes IMDB, limit: 100, title: "The Simpsons"}
 
   Family Guy Top 100:
-    template: {name: Top Episodes IMDB, limit: 100, title: "Family Guy"}    
+    template: {name: Top Episodes IMDB, limit: 100, title: "Family Guy"}
 
   The Office (US) Top 50:
-    template: {name: Top Episodes IMDB, limit: 50, title: "The Office (US)"} 
+    template: {name: Top Episodes IMDB, limit: 50, title: "The Office (US)"}
 
   How I Met Your Mother Top 50:
-    template: {name: Top Episodes IMDB, limit: 50, title: "How I Met Your Mother"}   
+    template: {name: Top Episodes IMDB, limit: 50, title: "How I Met Your Mother"}
 
   Two and a Half Men Top 50:
-    template: {name: Top Episodes IMDB, limit: 50, title: "Two and a Half Men"}     
+    template: {name: Top Episodes IMDB, limit: 50, title: "Two and a Half Men"}
 
   Black Mirror Top 5:
-    template: {name: Top Episodes IMDB, limit: 5, title: "Black Mirror"}     
+    template: {name: Top Episodes IMDB, limit: 5, title: "Black Mirror"}
 
   Phineas and Ferb Top 25:
     template: {name: Top Episodes IMDB, limit: 25, title: "Phineas and Ferb"}
@@ -213,9 +367,9 @@ collections:
     template: {name: Top Episodes IMDB, limit: 50, title: "South Park"}
 
   Rick and Morty Top 25:
-    template: {name: Top Episodes IMDB, limit: 25, title: "Rick and Morty"}   
+    template: {name: Top Episodes IMDB, limit: 25, title: "Rick and Morty"}
 
   # iCarly (2007)
   iCarly Top 30:
-    template: {name: Custom iCarly, limit: 30, title: "iCarly"}        
+    template: {name: Custom iCarly, limit: 30, title: "iCarly"}
 

@@ -1,8 +1,8 @@
 # ██╗     ███████╗ ██████╗  █████╗  ██████╗██╗   ██╗
 # ██║     ██╔════╝██╔════╝ ██╔══██╗██╔════╝╚██╗ ██╔╝
-# ██║     █████╗  ██║  ███╗███████║██║      ╚████╔╝ 
-# ██║     ██╔══╝  ██║   ██║██╔══██║██║       ╚██╔╝  
-# ███████╗███████╗╚██████╔╝██║  ██║╚██████╗   ██║   
+# ██║     █████╗  ██║  ███╗███████║██║      ╚████╔╝
+# ██║     ██╔══╝  ██║   ██║██╔══██║██║       ╚██╔╝
+# ███████╗███████╗╚██████╔╝██║  ██║╚██████╗   ██║
 # ╚══════╝╚══════╝ ╚═════╝ ╚═╝  ╚═╝ ╚═════╝   ╚═╝
 
 libraries:
@@ -12,7 +12,7 @@ libraries:
     - file: config/actors.yml
 
     # List of directors
-    - file: config/directors.yml    
+    - file: config/directors.yml
 
     # Custom Resolution/Edition Collections
     - file: config/movies-customresolution.yml
@@ -34,13 +34,8 @@ libraries:
       template_variables:
         collection_order: custom
 
-    # IMDb Top 250 movies with specific Radarr settings
+    # IMDb Top 250 movies
     - file: config/imdbtop250.yml
-      template_variables:
-        collection_order: custom
-        radarr_add_missing: true
-        radarr_quality:
-        radarr_search: true
 
     # Oscar-winning movies with custom settings
     - file: config/oscars.yml
@@ -77,7 +72,7 @@ libraries:
         horizontal_align: right
         vertical_offset: 0
         vertical_align: top
-        back_radius: 0
+        back_radius: 1
         back_color: '#00000000'
         back_height: 153
         font_size: 70
@@ -86,7 +81,7 @@ libraries:
 
     # Language Overlay (German, English, Japanese)
     #- file: config/overlay_languages_movies.yml
-    
+
     # Resolution & Dynamic Range
     - default: resolution
       template_variables:
@@ -97,13 +92,13 @@ libraries:
         horizontal_align: left
         vertical_offset: 50
         vertical_align: top
-        back_radius: 0
+        back_radius: 1
         back_align: left
         back_color: '#00000000'
         back_height: 50
 
     # Display movie edition bottom center
-    #- default: resolution   
+    #- default: resolution
     #  template_variables:
     #    file: config/overlays/jmxd/edition/<<key>>.png
     #    use_resolution: false
@@ -112,15 +107,13 @@ libraries:
     #    horizontal_align: center
     #    vertical_offset: 0
     #    vertical_align: bottom
-    #    back_radius: 0
+    #    back_radius: 1
     #    back_color: '#00000000'
     #    back_height: 153
 
     # CAM Overlay
     - file: config/overlay_cam.yml
 
-    - remove_overlays: false
-    - reapply_overlays: false
 
     operations:
       mass_critic_rating_update:
@@ -130,70 +123,63 @@ libraries:
         - mdb_tomatoesaudience
         - 5.0
       mass_user_rating_update:
-        - mdb_trakt
-        - 5.0 
+        - tmdb
+        - 5.0
       assets_for_all: true
 
-Serien:
-  collection_files:
-    # IMDb-based series collections
-    - default: imdb
+  Serien:
+    collection_files:
+      # IMDb-based series collections
+      - default: imdb
 
-    # Resolution-based series collections
-    - default: resolution
+      # Resolution-based series collections
+      - default: resolution
 
-    # Streaming platform series (originals only)
-    - default: streaming
-      template_variables:
-        originals_only: true
+      # Streaming platform series (originals only)
+      - default: streaming
+        template_variables:
+          originals_only: true
 
-    # TMDb-based series collections
-    - default: tmdb
+      # TMDb-based series collections
+      - default: tmdb
 
-    # Series universes (e.g., Arrowverse, MCU shows)
-    - file: config/universe.yml
+      # Series universes (e.g., Arrowverse, MCU shows)
+      - file: config/universe.yml
 
-    # Custom series lists
-    - file: config/show-list.yml
+      # Custom series lists
+      - file: config/show-list.yml
 
-  overlay_files:
-    # Network overlay top center
-    - pmm: network
-      template_variables:
-        horizontal_align: center
-        vertical_offset: 50
-        vertical_align: top
-        back_width: 621
-        url: https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/refs/heads/main/plex-meta-manager/overlays/images/network/shadow/<<key>>.png
-        back_color: 00
+    overlay_files:
+      # Network overlay top center
+      - default: network
+        template_variables:
+          horizontal_align: center
+          vertical_offset: 50
+          vertical_align: top
+          back_width: 621
+          repo: overlays/images/network/shadow/<<key>>
+          back_color: '#00000000'
 
-    - remove_overlays: false
-    - reapply_overlays: false
 
-  operations:
-    mass_critic_rating_update:
-      # Update critic ratings from IMDb with a minimum of 5.0
-      - imdb
-      - 5.0
-    mass_audience_rating_update:
-      # Update audience ratings from Rotten Tomatoes with a minimum of 5.0
-      - mdb_tomatoesaudience
-      - 5.0
-    mass_user_rating_update:
-      # Update user ratings from TMDb with a minimum of 5.0
-      - tmdb
-      - 5.0 
-    #mass_episode_audience_rating_update: 
-    #  - tmdb
-    #  - 2.0
-    #mass_episode_critic_rating_update: 
-    #  - imdb
-    #  - 2.0
-
-playlist_files:
-- file: config/playlists.yml
-  template_variables:
-    libraries: Filme, Serien, Dokumentationen
+    operations:
+      mass_critic_rating_update:
+        # Update critic ratings from IMDb with a minimum of 5.0
+        - imdb
+        - 5.0
+      mass_audience_rating_update:
+        # Update audience ratings from Rotten Tomatoes with a minimum of 5.0
+        - mdb_tomatoesaudience
+        - 5.0
+      mass_user_rating_update:
+        # Update user ratings from TMDb with a minimum of 5.0
+        - tmdb
+        - 5.0
+      #mass_episode_audience_rating_update:
+      #  - tmdb
+      #  - 2.0
+      #mass_episode_critic_rating_update:
+      #  - imdb
+      #  - 2.0
 
 settings:
   run_order:
@@ -205,7 +191,8 @@ settings:
   overlay_artwork_quality: 90
   cache: true
   cache_expiration: 60
-  asset_directory: Plex_Poster
+  # Set an existing Kometa-readable asset directory when using local assets.
+  asset_directory: []
   asset_folders: true
   asset_depth: 2
   create_asset_folders: false
@@ -234,12 +221,12 @@ settings:
   ignore_ids:
   ignore_imdb_ids:
   item_refresh_delay: 0
-  playlist_sync_to_user: all
+  playlist_sync_to_users: all
   playlist_exclude_users:
   playlist_report: false
   verify_ssl: true
+  # Raw Git repository root for repo overlays (CAM and optional language flags).
   custom_repo:
-  check_nightly: false
 
 webhooks:
   error:
@@ -250,7 +237,7 @@ webhooks:
   delete:
 
 plex:
-  url: 
+  url:
   token:
   timeout: 60
   db_cache:
@@ -266,32 +253,23 @@ tmdb:
   region:
 
 tautulli: # Can be individually specified per library as well
-  url: 
-  apikey: 
-
-github:
-  token: 
+  url:
+  apikey:
 
 omdb:
   apikey: ########
   cache_expiration: 60
 
 mdblist:
-  apikey: 
+  apikey:
   cache_expiration: 60
 
 notifiarr:
-  apikey: 
-
-anidb: # Not required for AniDB builders unless you want mature content
-  username: ######
-  password: ######
-  language: en
-  client:
+  apikey:
 
 radarr:
-  url: 
-  token: 
+  url:
+  token:
   add_missing: false
   add_existing: false
   root_folder_path:
@@ -307,11 +285,11 @@ radarr:
   monitor_existing: false
 
 sonarr:
-  url: 
-  token: 
+  url:
+  token:
   add_missing: false
   add_existing: false
-  root_folder_path: 
+  root_folder_path:
   monitor: all
   quality_profile:
   language_profile: German
@@ -320,28 +298,15 @@ sonarr:
   tag:
   search: false
   cutoff_search: false
-  sonarr_path: 
-  plex_path: 
+  sonarr_path:
+  plex_path:
   upgrade_existing: false
   ignore_cache: false
   monitor_existing: false
 
-trakt:
-  client_id: 
-  client_secret:
-  pin:
-  authorization:
-    # everything below is autofilled by the script
-    access_token: 
-    token_type: 
-    expires_in: 
-    refresh_token: 
-    scope: 
-    created_at: 
-
 mal:
-  client_id: 
-  client_secret: 
+  client_id:
+  client_secret:
   authorization:
     # everything below is autofilled by the script
     access_token:

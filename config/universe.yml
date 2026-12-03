@@ -11,38 +11,60 @@ external_templates:
 
 templates:
   universe:
-    conditionals:
-      mdblist_list:
-        conditions:
-          - trakt_list_<<key>>.exists: false
-            imdb_list_<<key>>.exists: false
-            mdblist_list_<<key>>.exists: false
-            value: <<mdblist_url>>
-      trakt_list:
-        conditions:
-          - trakt_list_<<key>>.exists: false
-            imdb_list_<<key>>.exists: false
-            mdblist_list_<<key>>.exists: false
-            value: <<trakt_url>>
     default:
-      mdblist_list_<<key>>: <<mdblist_list>>
-      trakt_list_<<key>>: <<trakt_list>>
-      name_mapping_<<key>>: <<name_mapping>>
       minimum_items: 2
+      collection_order: release
+      name_mapping_<<key>>: <<name_mapping>>
     optional:
       - custom_poster
       - name_mapping
-      - trakt_list_<<key>>
-      - imdb_list_<<key>>
-      - mdblist_url
-      - trakt_url
+      - movie_franchises
+      - movie_titles
+      - movie_mdb_list
+      - movie_tmdb_list
+      - movie_search
+      - tv_titles
+      - tmdb_collection
+      - tmdb_movie
+      - mdblist_list
+      - tmdb_list
+      - tmdb_discover
+      - imdb_id
+    conditionals:
+      tmdb_collection:
+        conditions:
+          - library_type: movie
+            value: <<movie_franchises>>
+      tmdb_movie:
+        conditions:
+          - library_type: movie
+            value: <<movie_titles>>
+      mdblist_list:
+        conditions:
+          - library_type: movie
+            value: <<movie_mdb_list>>
+      tmdb_list:
+        conditions:
+          - library_type: movie
+            value: <<movie_tmdb_list>>
+      tmdb_discover:
+        conditions:
+          - library_type: movie
+            value: <<movie_search>>
+      imdb_id:
+        conditions:
+          - library_type: show
+            value: <<tv_titles>>
     url_poster: <<custom_poster>>
     minimum_items: <<minimum_items>>
+    collection_order: <<collection_order>>
     name_mapping: <<name_mapping_<<key>>>>
-    imdb_list: <<imdb_list_<<key>>>>
-    trakt_list: <<trakt_list_<<key>>>>
-    mdblist_list: <<mdblist_list_<<key>>>>
-
+    tmdb_collection: <<tmdb_collection>>
+    tmdb_movie: <<tmdb_movie>>
+    mdblist_list: <<mdblist_list>>
+    tmdb_list: <<tmdb_list>>
+    tmdb_discover: <<tmdb_discover>>
+    imdb_id: <<imdb_id>>
 dynamic_collections:
   Universe Collections:
     type: custom
@@ -101,136 +123,195 @@ dynamic_collections:
       wturn: Wrong Turn
       ## Shows
       wdead: The Walking Dead Universe
+      arrow: Arrowverse
+      mummy: Mummy Universe
+      dc_studios: DC Universe
     template:
       - universe
-      - arr
-      - custom
       - shared
     template_variables:
       allowed_libraries:
-        avp: movie
-        wizard: movie
-        fast: movie
-        rocky: movie
-        mummy: movie
-      # check1
-      trakt_url:
-        marvel: https://trakt.tv/users/vancityguy/lists/in-association-with-marvel?sort=title,asc
-        mcu: https://trakt.tv/users/donxy/lists/marvel-cinematic-universe
-        avp: https://trakt.tv/users/fs-corrupt/lists/alien-predator-timeline?sort=rank,asc
-        trek: https://trakt.tv/users/jmfslayer/lists/star-trek-chronology-updated?sort=rank,asc
-        middle: https://trakt.tv/users/oya-kesh/lists/middle-earth
-        star: https://trakt.tv/users/nichtlegacy/lists/star-wars-universe?sort=watched,desc #Everything in library, Shows + Movies + Family Guy + Robot Chicken + Project 4KXX
-        pokemon: https://trakt.tv/users/yoru14/lists/pokemon?sort=released,desc
-        wizard: https://trakt.tv/users/mcawesomevilles/lists/wizarding-world-chronological-order?sort=rank,asc
-        mimpossible: https://trakt.tv/lists/official/mission-impossible-collection?sort=rank,asc
-        terminator: https://trakt.tv/lists/official/the-terminator-collection?sort=rank,asc
-        spider: https://trakt.tv/users/rzepkowski/lists/spider-man-movies?sort=rank,asc
-        monster: https://trakt.tv/users/journey-over/lists/the-monsterverse?sort=rank,asc
-        resi: https://trakt.tv/users/krissykk/lists/resident-evil-collection?sort=rank,desc
-        sman: https://trakt.tv/users/rzepkowski/lists/superman-movies?sort=rank,asc
-        batm: https://trakt.tv/users/rzepkowski/lists/batman-movies?sort=rank,asc
-        pirate: https://trakt.tv/users/rzepkowski/lists/pirates-of-the-caribbean-movies?sort=rank,asc
-        indi: https://trakt.tv/lists/official/indiana-jones-collection?sort=rank,asc
-        apes: https://trakt.tv/users/bruinschris/lists/planet-of-the-apes?sort=rank,asc
-        hween: https://trakt.tv/users/rzepkowski/lists/halloween-movies?sort=rank,asc
-        saw: https://trakt.tv/users/rzepkowski/lists/saw-movies?sort=rank,asc
-        jckass: https://trakt.tv/users/behead974/lists/jackass?sort=rank,asc
-        chchong: https://trakt.tv/users/siskourso/lists/cheech-chong?sort=released,desc
-        friday: https://trakt.tv/users/rzepkowski/lists/friday-the-13th-and-a-nightmare-on-elm-street-movies?sort=rank,asc
-        askew: https://trakt.tv/users/wikid82/lists/the-view-askewniverse?sort=released,desc
-        prge: https://trakt.tv/users/rzepkowski/lists/the-purge-movies?sort=rank,asc
-        cornet: https://trakt.tv/lists/official/three-flavours-cornetto-trilogy-db5dc796-e810-4a5c-b6f9-2c43fddb9feb?sort=rank,asc
-        tformers: https://trakt.tv/users/strangerer/lists/transformers?sort=released,desc
-        scream: https://trakt.tv/lists/official/scream-collection?sort=rank,asc
-        scarymovie: https://trakt.tv/users/jmpichardo/lists/scary-movie?sort=released,desc
-        jpark: https://trakt.tv/lists/official/jurassic-park-collection?sort=rank,asc
-        dhard: https://trakt.tv/users/dinkysniff/lists/collection-the-die-hard-series?sort=released,desc
-        bfuture: https://trakt.tv/lists/official/back-to-the-future-collection?sort=rank,asc
-        rambo: https://trakt.tv/users/arachn0id/lists/rambo?sort=released,desc
-        mblack: https://trakt.tv/users/rzepkowski/lists/men-in-black-movies?sort=rank,asc
-        fdestination: https://trakt.tv/lists/official/final-destination-collection?sort=rank,asc
-        hgames: https://trakt.tv/lists/official/the-hunger-games-collection?sort=rank,asc
-        jwick: https://trakt.tv/lists/official/john-wick-collection?sort=rank,asc
-        matrix: https://trakt.tv/lists/official/the-matrix-collection?sort=rank,asc
-        conjurig: https://trakt.tv/users/arachn0id/lists/the-conjuring-universe?sort=released,desc
-        ghostbusters: https://trakt.tv/users/rzepkowski/lists/ghostbusters-movies?sort=rank,asc
-        bourne: https://trakt.tv/lists/official/the-bourne-collection?sort=rank,asc
-        mmax: https://trakt.tv/lists/official/mad-max-collection?sort=rank,asc
-        chucky: https://trakt.tv/users/rzepkowski/lists/child-s-play-movies?sort=rank,asc
-        texaschainsaw: https://trakt.tv/users/rzepkowski/lists/the-texas-chainsaw-massacre-movies?sort=rank,asc    
-        apie: https://trakt.tv/users/elieser49ers/lists/american-pie-franchise-chronological-order?sort=rank,asc
-        wturn: https://trakt.tv/users/bruinschris/lists/wrong-turn-1-7?sort=rank,asc
-        ## Shows
-        wdead: https://trakt.tv/users/fs-corrupt/lists/the-walking-dead-universe?sort=rank,asc
-      # check2
-      mdblist_url:
-        arrow: https://mdblist.com/lists/k0meta/external/15113
-        dca: https://mdblist.com/lists/k0meta/external/15405
-        dcu: https://mdblist.com/lists/k0meta/external/15107
-        fast: https://mdblist.com/lists/k0meta/external/9246
-        mummy: https://mdblist.com/lists/k0meta/external/9249
-        rocky: https://mdblist.com/lists/k0meta/external/9248
-        xmen: https://mdblist.com/lists/k0meta/external/9244
-        jbond: https://mdblist.com/lists/hdlists/james-bond-movies
+        default: movie
+        avp: "true"
+        dca: "true"
+        dcu: "true"
+        marvel: "true"
+        mcu: "true"
+        middle: "true"
+        trek: "true"
+        star: "true"
+        pokemon: "true"
+        xmen: "true"
+        terminator: "true"
+        monster: "true"
+        resi: "true"
+        sman: "true"
+        batm: "true"
+        tformers: "true"
+        chucky: "true"
+        dc_studios: "true"
+        wdead: show
+        arrow: show
+      movie_franchises:
+        avp: [8091, 135416, 399, 115762]
+        fast: 9485
+        marvel: [748, 453993, 448150, 556, 125574, 9744, 735, 90306, 635362, 86055]
+        middle: [119, 121938]
+        rocky: [1575, 553717]
+        trek: [151, 115575, 115570]
+        star: 10
+        wizard: [1241, 435259]
+        xmen: [748, 453993, 448150]
+        mimpossible: 87359
+        jbond: 645
+        terminator: 528
+        spider: [556, 125574, 573436, 531241]
+        monster: [535313, 1539140]
+        resi: [17255, 133352]
+        sman: 8537
+        batm: [120794, 263, 948485]
+        pirate: 295
+        indi: 84
+        apes: [1709, 173710]
+        hween: [91361, 126209]
+        saw: 656
+        jckass: 17178
+        chchong: 33071
+        friday: [9735, 8581]
+        prge: 256322
+        tformers: 8650
+        scream: 2602
+        scarymovie: 4246
+        jpark: 328
+        dhard: 1570
+        bfuture: 264
+        rambo: 5039
+        mblack: 86055
+        fdestination: 8864
+        hgames: 131635
+        jwick: 404609
+        matrix: 2344
+        conjurig: [313086, 402074, 968052]
+        ghostbusters: 2980
+        bourne: 31562
+        mmax: 8945
+        chucky: 10455
+        texaschainsaw: [111751, 425175]
+        apie: [2806, 298820]
+        wturn: 52985
+        mummy: [1733, 116669]
+        pokemon: [34055, 661025, 661026, 661028, 661029, 661031]
+      movie_titles:
+        fast: 384018
+        marvel: [166424, 9480, 4513, 1927, 9947, 49538]
+        star: [330459, 348350, 12180]
+        monster: [293167, 823464]
+        resi: 460458
+        sman: [1452, 1061474]
+        batm: 2661
+        askew: [2292, 2293, 2255, 1832, 2294, 2295, 440762, 635891]
+        cornet: [747, 4638, 107985]
+        conjurig: [521029]
+        ghostbusters: [43074]
+        mmax: [76341, 786892]
+        chucky: [533642]
+        wturn: [630586]
+        mummy: [282035, 649609]
+        avp: [945961]
+      movie_mdb_list:
+        dca: https://mdblist.com/lists/johnfawkes/dca
+        dcu: https://mdblist.com/lists/fa11en82/dc-extended-universe
+      movie_tmdb_list:
+        dc_studios: 8642250
+      movie_search:
+        mcu:
+          with_companies: '420'
+          limit: 500
+      tv_titles:
+        avp: [tt13623632]
+        dca: [tt0103359, tt0118266, tt0115378, tt0147746, tt0275137, tt6025022, tt0247729]
+        dcu: [tt13146488]
+        marvel: [tt0112175, tt0103584, tt0207120, tt0976192, tt0203268, tt0115215, tt0772145, tt1626038, tt5114356, tt4396630]
+        mcu: [tt2364582, tt3475734, tt3322312, tt3322314, tt3322310, tt2357547, tt5675620, tt4230076, tt5614844, tt4154858, tt9140560, tt9208876,
+              tt9140554, tt10160804, tt10168312, tt10234724, tt10857164, tt10857160, tt13966962, tt15571732, tt18923754, tt13623126, tt16027014,
+              tt21066182, tt23112594]
+        middle: [tt7631058]
+        trek: [tt0060028, tt0092455, tt0106145, tt0112178, tt0244365, tt0069637, tt5171438, tt8806524, tt9184820, tt9795876, tt12327578]
+        star: [tt0458290, tt2930604, tt8336340, tt8111088, tt13622982, tt12708542, tt13668894, tt8466564, tt13622776, tt9253284, tt12262202,
+              tt32019314, tt36594331]
+        pokemon: [tt0168366, tt26692417]
+        xmen: [tt0103584, tt0247827, tt0772145, tt5114356, tt4396630, tt16026746]
+        terminator: [tt0851851, tt14153236]
+        monster: [tt17220216, tt13929756]
+        resi: [tt9660182, tt13173144]
+        sman: [tt0106057, tt0115378, tt0279600, tt11192306]
+        batm: [tt0059968, tt0103359, tt0118266, tt0147746, tt0398417, tt1213218, tt2329077, tt14681596]
+        tformers: [tt0086817, tt0115108, tt0329938, tt0388650, tt0472252, tt1055335, tt1659175, tt2139371, tt3604232, tt8891990, tt9789660,
+              tt14298658]
+        chucky: [tt8388390]
+        wdead: [tt1520211, tt3743822, tt10148174, tt15669534, tt18546730, tt13062500, tt9859436]
+        arrow: [tt2193021, tt3107288, tt4016454, tt4532368, tt6045840, tt8712204]
+        dc_studios: [tt26545355, tt13146488]
       custom_poster:
-        avp: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/AVP.jpg"
-        dcu: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/DCEU.jpg"
-        fast: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/FastFurious.jpg"
-        marvel: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Marvel%20In%20Association.jpg"
-        mcu: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/MCU.jpg"
-        middle: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/MiddleEarth.jpg"
-        rocky: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/RockyCreed.jpg"
-        trek: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/StarTrek.jpg"
-        star: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/StarWars.jpg"
-        pokemon: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Pokemon.jpg"
-        wizard: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/WizardingWorld.jpg"
-        xmen: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/XMen.jpg"
-        mimpossible: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/MissionImpossible.jpg"
-        jbond: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/James%20Bond.jpg"
-        terminator: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Terminator.jpg"
-        spider: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/SpiderMan.jpg"
-        monster: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Monsterverse.jpg"
-        resi: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/ResidentEvil.jpg"
-        sman: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Superman.jpg"
-        batm: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Batman.jpg"
-        pirate: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Pirates-of-the-Caribbean.jpg"
-        indi: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Indiana-Jones.jpg"
-        apes: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Planet-of-the-Apes.jpg"
-        hween: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Halloween.jpg"
-        saw: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Saw.jpg"
-        jckass: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Jackass.jpg"
-        chchong: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Cheech-Chong.jpg"
-        friday: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Freddy-Jason.jpg"
-        askew: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Jay-Silent-Bob.jpg"
-        prge: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/The-Purge.jpg"
-        cornet: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Cornetto-Trilogy.jpg"
-        tformers: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Transformers.jpg"
-        scream: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Scream.jpg"
-        scarymovie: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Scary%20Movie.jpg"
-        jpark: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Jurassic_Park.jpg"
-        dhard: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Stirb_Langsam.jpg"
-        bfuture: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Back_to_the_Future.jpg"
-        rambo: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Rambo.jpg"
-        mblack: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Men_in_black.jpg"
-        fdestination: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Final_Destination.jpg"
-        hgames: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/The_Hunger_Games.jpg"
-        jwick: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/John_Wick.jpg"
-        matrix: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/The_Matrix.jpg"
-        conjurig: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/The_Conjuring_Universe.jpg"
-        ghostbusters: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Ghostbusters.jpg"
-        bourne: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Jason_Bourne.jpg"
-        mmax: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Mad_Max.jpg"
-        chucky: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Chucky_Universe.jpg"
-        texaschainsaw: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/The_Texas_Chainsaw_Massacre.jpg"
-        apie: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/American_Pie.jpg"
-        wturn: "https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Universe/Wrong_Turn.jpg"
-      # check3
-      image:
-        default: universe/<<key>>
-
+        avp: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/AVP.jpg"
+        dcu: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/DCEU.jpg"
+        fast: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/FastFurious.jpg"
+        marvel: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/Marvel%20In%20Association.jpg"
+        mcu: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/MCU.jpg"
+        middle: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/MiddleEarth.jpg"
+        rocky: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/RockyCreed.jpg"
+        trek: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/StarTrek.jpg"
+        star: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/StarWars.jpg"
+        pokemon: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/Pokemon.jpg"
+        wizard: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/WizardingWorld.jpg"
+        xmen: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/XMen.jpg"
+        mimpossible: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/MissionImpossible.jpg"
+        jbond: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/James%20Bond.jpg"
+        terminator: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/Terminator.jpg"
+        spider: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/SpiderMan.jpg"
+        monster: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/Monsterverse.jpg"
+        resi: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/ResidentEvil.jpg"
+        sman: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/Superman.jpg"
+        batm: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/Batman.jpg"
+        pirate: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/Pirates-of-the-Caribbean.jpg"
+        indi: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/Indiana-Jones.jpg"
+        apes: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/Planet-of-the-Apes.jpg"
+        hween: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/Halloween.jpg"
+        saw: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/Saw.jpg"
+        jckass: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/Jackass.jpg"
+        chchong: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/Cheech-Chong.jpg"
+        friday: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/Freddy-Jason.jpg"
+        askew: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/Jay-Silent-Bob.jpg"
+        prge: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/The-Purge.jpg"
+        cornet: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/Cornetto-Trilogy.jpg"
+        tformers: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/Transformers.jpg"
+        scream: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/Scream.jpg"
+        scarymovie: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/Scary%20Movie.jpg"
+        jpark: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/Jurassic_Park.jpg"
+        dhard: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/Stirb_Langsam.jpg"
+        bfuture: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/Back_to_the_Future.jpg"
+        rambo: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/Rambo.jpg"
+        mblack: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/Men_in_black.jpg"
+        fdestination: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/Final_Destination.jpg"
+        hgames: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/The_Hunger_Games.jpg"
+        jwick: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/John_Wick.jpg"
+        matrix: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/The_Matrix.jpg"
+        conjurig: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/The_Conjuring_Universe.jpg"
+        ghostbusters: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/Ghostbusters.jpg"
+        bourne: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/Jason_Bourne.jpg"
+        mmax: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/Mad_Max.jpg"
+        chucky: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/Chucky_Universe.jpg"
+        texaschainsaw: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/The_Texas_Chainsaw_Massacre.jpg"
+        apie: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/American_Pie.jpg"
+        wturn: "https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Universe/Wrong_Turn.jpg"
+        dca: https://raw.githubusercontent.com/Kometa-Team/Default-Images/master/universe/dca.jpg
+        arrow: https://raw.githubusercontent.com/Kometa-Team/Default-Images/master/universe/arrow.jpg
+        mummy: https://raw.githubusercontent.com/Kometa-Team/Default-Images/master/universe/mummy.jpg
+        dc_studios: https://raw.githubusercontent.com/Kometa-Team/Default-Images/master/universe/dcu.jpg
+    title_format: <<key_name>>
 collections:
-  Quickstart Compatibility:
+  Quickstart Universe Compatibility:
     schedule: never
     build_collection: false
     blank_collection: true
+    run_definition: false

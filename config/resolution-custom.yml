@@ -18,7 +18,7 @@ external_templates:
       key_name:
         conditions:
         - style: standards
-          key: 1080
+          key: "1080"
           value: Full HD
         - style: standards
           key: 4k
@@ -43,30 +43,31 @@ dynamic_collections:
         other: resolution_other
       order:
         4k: 1
-        1080: 2
-        720: 3
-        480: 4
+        "1080": 2
+        "720": 3
+        "480": 4
       dynamic:
         default: true
       collection_order:
         default: alpha
     include:
     - 4k
-    - 1080
+    - "1080"
     addons:
       4k:
       - 8k
-      1080:
+      "1080":
       - 2k
-      480:
-      - 144
-      - 240
-      - 360
+      "480":
+      - "144"
+      - "240"
+      - "360"
       - sd
-      - 576
+      - "576"
 
 collections:
-  Quickstart Compatibility:
+  Quickstart Resolution Compatibility:
+    run_definition: false
     schedule: never
     build_collection: false
     blank_collection: true

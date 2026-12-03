@@ -1,6 +1,33 @@
 libraries:
   Films:
+    template_variables:
+      region: GB
     collection_files:
+      - default: genre
+        template_variables:
+          exclude:
+            - Anime
+            - Biopic
+            - Documentary
+            - Family
+            - Fantasy
+            - Horror
+            - Music
+            - Mystery
+            - Sport
+            - War
+            - Western
+          url_poster_Action &Adventure: https://raw.githubusercontent.com/Kometa-Team/Default-Images/master/genre/Action%20%26%20Adventure.jpg
+      - default: decade
+        template_variables:
+          exclude:
+            - "1960"
+            - "1970"
+            - "1980"
+            - "1990"
+            - "2000"
+            - "2010"
+            - "2020"
       - repo: config/actors.yml
       - repo: config/directors.yml
       - repo: config/movies-customresolution.yml
@@ -8,30 +35,13 @@ libraries:
       - repo: config/movies-list.yml
       - repo: config/movies-studios.yml
       - repo: config/imdb.yml
-        template_variables:
-          collection_order: custom
       - repo: config/imdbtop250.yml
-        template_variables:
-          collection_order: custom
-          radarr_add_missing: false
-          radarr_search: false
       - repo: config/oscars.yml
-        template_variables:
-          collection_mode: show_items
-          collection_order: alpha
-          name_format: Oscars <<key_name>> Winners
-          data:
-            starting: latest-3
-            ending: latest
       - repo: config/persons.yml
       - repo: config/resolution.yml
-        template_variables:
-          collection_order: alpha
       - repo: config/tmdb.yml
       - repo: config/universe.yml
-
       - default: content_rating_uk
-
       - default: seasonal
         template_variables:
           use_aapi: false
@@ -46,46 +56,38 @@ libraries:
           use_veteran: false
           name_years: Happy New Year!
           schedule_mother: range(03/01-03/31)
-          url_poster_christmas: https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Christmas-Movies.jpg
-          url_poster_halloween: https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Halloween-Movies.jpg
-          url_poster_easter: https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Easter-Movies.jpg
-          url_poster_valentine: https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Valentine-Movies.jpg
-
+          url_poster_christmas: https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Collections/Christmas-Movies.jpg
+          url_poster_halloween: https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Collections/Halloween-Movies.jpg
+          url_poster_easter: https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Collections/Easter-Movies.jpg
+          url_poster_valentine: https://raw.githubusercontent.com/nichtlegacy/kometa-config-images/main/posters/nichtlegacy/Collections/Valentine-Movies.jpg
     overlay_files:
       - repo: config/overlays/jmxd/gradient.yml
-
       - repo: config/video_format.yml
         template_variables:
           horizontal_offset: 50
           horizontal_align: right
           vertical_offset: 0
           vertical_align: top
-          back_radius: 0
+          back_radius: 1
           back_color: '#00000000'
           back_height: 153
-          font_size: 70
-          font_color: '#FFFFFF'
-
       - default: resolution
         template_variables:
-          url: https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/config/overlays/jmxd/resolution/<<key>><<alt>>.png
+          repo: config/overlays/jmxd/resolution/<<key>><<alt>>
           use_resolution: true
           use_edition: false
           horizontal_offset: 50
           horizontal_align: left
           vertical_offset: 50
           vertical_align: top
-          back_radius: 0
+          back_radius: 1
           back_align: left
           back_color: '#00000000'
           back_height: 50
-
       - repo: config/overlay_cam.yml
-
       - default: content_rating_uk
       - default: ribbon
       - default: streaming
-
   TV programmes:
     collection_files:
       - default: imdb
@@ -93,11 +95,11 @@ libraries:
       - default: streaming
         template_variables:
           originals_only: true
+          region: GB
       - default: tmdb
       - repo: config/universe.yml
       - repo: config/show-list.yml
       - default: content_rating_uk
-
     overlay_files:
       - default: network
       - default: content_rating_uk

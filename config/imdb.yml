@@ -9,7 +9,7 @@ external_templates:
   default: templates
   template_variables:
     collection_section: '020'
-    image: chart/<<mapping_name_encoded>>
+    image: chart/color/<<mapping_name_encoded>>
 templates:
   imdb_chart:
     imdb_chart: <<chart>>_<<library_type>>s
@@ -22,6 +22,5 @@ collections:
       chart: popular
     - name: shared
       translation_key: imdb_popular
-    - name: arr
     - name: custom
     collection_order: custom
