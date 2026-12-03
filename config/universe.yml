@@ -228,3 +228,9 @@ dynamic_collections:
       # check3
       image:
         default: universe/<<key>>
+
+collections:
+  Quickstart Compatibility:
+    schedule: never
+    build_collection: false
+    blank_collection: true

@@ -64,3 +64,9 @@ dynamic_collections:
       - 360
       - sd
       - 576
+
+collections:
+  Quickstart Compatibility:
+    schedule: never
+    build_collection: false
+    blank_collection: true
