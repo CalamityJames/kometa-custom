@@ -1,21 +1,21 @@
 libraries:
   Films:
     collection_files:
-      - repo: config/actors
-      - repo: config/directors
-      - repo: config/movies-customresolution
-      - repo: config/movies-decades
-      - repo: config/movies-list
-      - repo: config/movies-studios
-      - repo: config/imdb
+      - repo: config/actors.yml
+      - repo: config/directors.yml
+      - repo: config/movies-customresolution.yml
+      - repo: config/movies-decades.yml
+      - repo: config/movies-list.yml
+      - repo: config/movies-studios.yml
+      - repo: config/imdb.yml
         template_variables:
           collection_order: custom
-      - repo: config/imdbtop250
+      - repo: config/imdbtop250.yml
         template_variables:
           collection_order: custom
           radarr_add_missing: false
           radarr_search: false
-      - repo: config/oscars
+      - repo: config/oscars.yml
         template_variables:
           collection_mode: show_items
           collection_order: alpha
@@ -23,12 +23,12 @@ libraries:
           data:
             starting: latest-3
             ending: latest
-      - repo: config/persons
-      - repo: config/resolution
+      - repo: config/persons.yml
+      - repo: config/resolution.yml
         template_variables:
           collection_order: alpha
-      - repo: config/tmdb
-      - repo: config/universe
+      - repo: config/tmdb.yml
+      - repo: config/universe.yml
 
       - default: content_rating_uk
 
@@ -52,9 +52,9 @@ libraries:
           url_poster_valentine: https://raw.githubusercontent.com/CalamityJames/kometa-custom/main/posters/nichtlegacy/Collections/Valentine-Movies.jpg
 
     overlay_files:
-      - repo: config/overlays/jmxd/gradient
+      - repo: config/overlays/jmxd/gradient.yml
 
-      - repo: config/video_format
+      - repo: config/video_format.yml
         template_variables:
           horizontal_offset: 50
           horizontal_align: right
@@ -80,7 +80,7 @@ libraries:
           back_color: '#00000000'
           back_height: 50
 
-      - repo: config/overlay_cam
+      - repo: config/overlay_cam.yml
 
       - default: content_rating_uk
       - default: ribbon
@@ -94,8 +94,8 @@ libraries:
         template_variables:
           originals_only: true
       - default: tmdb
-      - repo: config/universe
-      - repo: config/show-list
+      - repo: config/universe.yml
+      - repo: config/show-list.yml
       - default: content_rating_uk
 
     overlay_files:
